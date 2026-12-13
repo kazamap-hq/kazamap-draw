@@ -1,0 +1,108 @@
+{
+  "description": "Adding on the last segment of a ring (3 to 0) inserts before the closing position",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "segment",
+      "featureId": "poly",
+      "path": [0,3]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "poly",
+      "path": [0,0]
+    }
+  ],
+  "args": {
+    "segment": {
+      "featureId": "poly",
+      "path": [0,3]
+    },
+    "position": [0,5]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "poly",
+          "properties": {
+            "name": "poly"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,5],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,4],
+                [4,4],
+                [4,2],
+                [2,2]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "segment",
+        "featureId": "poly",
+        "path": [0,3]
+      },
+      {
+        "kind": "segment",
+        "featureId": "poly",
+        "path": [0,4]
+      },
+      {
+        "kind": "vertex",
+        "featureId": "poly",
+        "path": [0,0]
+      }
+    ],
+    "vertex": {
+      "featureId": "poly",
+      "path": [0,4]
+    }
+  }
+}

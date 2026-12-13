@@ -1,0 +1,68 @@
+{
+  "description": "A part of a MultiLineString",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "ml",
+        "properties": {
+          "name": "ml"
+        },
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0]
+            ],
+            [
+              [0,2],
+              [4,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "vertex",
+        "featureId": "ml",
+        "path": [1,0]
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [2,-1],
+          [2,3]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "ml",
+      "part": 1,
+      "pieces": [
+        {
+          "type": "LineString",
+          "coordinates": [
+            [0,2],
+            [2,2]
+          ]
+        },
+        {
+          "type": "LineString",
+          "coordinates": [
+            [2,2],
+            [4,2]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "description": "Refused: an unknown feature",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,1],
+              [0,1],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "x",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "reason": "unknown-feature"
+  }
+}

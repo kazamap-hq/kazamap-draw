@@ -1,0 +1,63 @@
+{
+  "description": "Vertices and segments are not deleted by it",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,40],
+            [5,40]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "line",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "vertex",
+        "featureId": "line",
+        "path": [0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,40],
+              [5,40]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "line",
+        "path": [0]
+      }
+    ],
+    "removedFeatures": false
+  }
+}

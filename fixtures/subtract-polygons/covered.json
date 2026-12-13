@@ -1,0 +1,60 @@
+{
+  "description": "Refused: the first one is covered and nothing is left",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,1],
+              [2,1],
+              [2,2],
+              [1,2],
+              [1,1]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "reason": "empty-result"
+  }
+}

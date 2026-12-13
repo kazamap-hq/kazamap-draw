@@ -1,0 +1,65 @@
+{
+  "description": "precision 3",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "line",
+      "path": [1]
+    }
+  ],
+  "args": {
+    "delta": [0.123456789,-0.987654321],
+    "precision": 3
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {
+            "name": "line"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1.123,-0.988],
+              [2,0],
+              [3,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "line",
+        "path": [1]
+      }
+    ]
+  }
+}

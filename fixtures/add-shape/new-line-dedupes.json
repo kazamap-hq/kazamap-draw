@@ -1,0 +1,74 @@
+{
+  "description": "A line drops repeated positions (a double click) and is rounded",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,40],
+            [5,40]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "LineString",
+      "coordinates": [
+        [0,0],
+        [1,1],
+        [1.00000001,1],
+        [2,0],
+        [2,0]
+      ]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,40],
+              [5,40]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "new",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1,1],
+              [2,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "new",
+        "path": []
+      }
+    ],
+    "placement": "feature",
+    "featureId": "new"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "description": "A polygon drawn where Polygon is allowed: as it is",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "args": {
+    "after": {
+      "value": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "new",
+            "properties": {},
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [0,0],
+                  [1,0],
+                  [1,1],
+                  [0,1],
+                  [0,0]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "selection": [
+        {
+          "kind": "feature",
+          "featureId": "new",
+          "path": []
+        }
+      ]
+    },
+    "allowed": [
+      "Polygon",
+      "MultiPolygon"
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "new",
+          "properties": {},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [1,0],
+                [1,1],
+                [0,1],
+                [0,0]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "new",
+        "path": []
+      }
+    ]
+  }
+}

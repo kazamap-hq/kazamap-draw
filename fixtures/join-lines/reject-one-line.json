@@ -1,0 +1,52 @@
+{
+  "description": "One line is not enough",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "first"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [1,0],
+            [1,1]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "segment",
+        "featureId": "a",
+        "path": [0]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-lines"
+  }
+}

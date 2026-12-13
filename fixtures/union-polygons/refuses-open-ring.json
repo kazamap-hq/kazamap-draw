@@ -1,0 +1,59 @@
+{
+  "description": "Refused: a ring is not closed",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,1],
+              [0,1],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,0],
+              [2,0],
+              [2,1],
+              [1,1]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "reason": "ring-not-closed"
+  }
+}

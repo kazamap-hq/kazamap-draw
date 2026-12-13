@@ -1,0 +1,74 @@
+{
+  "description": "Dragging a MultiLineString segment moves both ends",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mline",
+        "properties": {
+          "name": "mline"
+        },
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,0],
+              [1,1],
+              [2,0]
+            ],
+            [
+              [5,5],
+              [6,6]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "segment",
+      "featureId": "mline",
+      "path": [0,1]
+    }
+  ],
+  "args": {
+    "delta": [0,-1]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mline",
+          "properties": {
+            "name": "mline"
+          },
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,0],
+                [1,0],
+                [2,-1]
+              ],
+              [
+                [5,5],
+                [6,6]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "segment",
+        "featureId": "mline",
+        "path": [0,1]
+      }
+    ]
+  }
+}

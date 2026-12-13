@@ -1,0 +1,109 @@
+{
+  "description": "From one part of a MultiPolygon, minus another of its parts: the other parts stay",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [4,0],
+                [4,4],
+                [0,4],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [1,1],
+                [2,1],
+                [2,2],
+                [1,2],
+                [1,1]
+              ]
+            ],
+            [
+              [
+                [10,10],
+                [11,10],
+                [11,11],
+                [10,11],
+                [10,10]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [0]
+      },
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [4,0],
+                  [4,4],
+                  [0,4],
+                  [0,0]
+                ],
+                [
+                  [1,1],
+                  [1,2],
+                  [2,2],
+                  [2,1],
+                  [1,1]
+                ]
+              ],
+              [
+                [
+                  [10,10],
+                  [11,10],
+                  [11,11],
+                  [10,11],
+                  [10,10]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [0]
+      }
+    ]
+  }
+}

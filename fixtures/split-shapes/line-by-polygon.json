@@ -1,0 +1,76 @@
+{
+  "description": "A line cut where it goes in and out of a polygon blade; the vertices stay",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "l",
+        "properties": {
+          "name": "l"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,1],
+            [3,2],
+            [6,1]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "l",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [2,0],
+            [4,0],
+            [4,3],
+            [2,3],
+            [2,0]
+          ]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "l",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "LineString",
+          "coordinates": [
+            [0,1],
+            [2,1.6666667]
+          ]
+        },
+        {
+          "type": "LineString",
+          "coordinates": [
+            [2,1.6666667],
+            [3,2],
+            [4,1.6666667]
+          ]
+        },
+        {
+          "type": "LineString",
+          "coordinates": [
+            [4,1.6666667],
+            [6,1]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "description": "A part of a MultiLineString and a LineString: the part takes the joined line, the LineString feature goes",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [5,5],
+              [6,5]
+            ],
+            [
+              [0,0],
+              [1,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [1,0],
+            [1,1]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "part",
+      "featureId": "m",
+      "path": [1]
+    },
+    {
+      "kind": "feature",
+      "featureId": "b",
+      "path": []
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      },
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {},
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [5,5],
+                [6,5]
+              ],
+              [
+                [0,0],
+                [1,0],
+                [1,1]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      }
+    ]
+  }
+}

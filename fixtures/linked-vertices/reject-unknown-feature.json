@@ -1,0 +1,53 @@
+{
+  "description": "A selection that does not fit the value is refused",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10,0],
+              [20,0],
+              [20,10],
+              [10,10],
+              [10,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "zzz",
+      "path": [0,1]
+    }
+  ],
+  "args": {},
+  "expected": {
+    "reason": "unknown-feature"
+  }
+}

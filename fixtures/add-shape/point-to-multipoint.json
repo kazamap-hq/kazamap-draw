@@ -1,0 +1,81 @@
+{
+  "description": "A point with a MultiPoint target is a new part",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpt",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [0,30],
+            [1,30]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,40],
+            [5,40]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Point",
+      "coordinates": [2,30]
+    },
+    "target": "mpt"
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpt",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPoint",
+            "coordinates": [
+              [0,30],
+              [1,30],
+              [2,30]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,40],
+              [5,40]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "mpt",
+        "path": [2]
+      }
+    ],
+    "placement": "part",
+    "featureId": "mpt"
+  }
+}

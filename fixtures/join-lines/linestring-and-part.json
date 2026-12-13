@@ -1,0 +1,105 @@
+{
+  "description": "A LineString and a part of a MultiLineString: the part goes from the MultiLineString, which keeps its other part",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [1,0],
+              [1,1]
+            ],
+            [
+              [5,5],
+              [6,5]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "a",
+      "path": []
+    },
+    {
+      "kind": "part",
+      "featureId": "m",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1,0],
+              [1,1]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {},
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [5,5],
+                [6,5]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

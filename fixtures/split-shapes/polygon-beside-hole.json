@@ -1,0 +1,91 @@
+{
+  "description": "A cut that misses the hole: the hole stays in its piece",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "h",
+        "properties": {
+          "name": "h"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [6,0],
+              [6,6],
+              [0,6],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "h",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [1,-1],
+          [1,7]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "h",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,0],
+              [6,0],
+              [6,6],
+              [1,6],
+              [1,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,6],
+              [0,6],
+              [0,0]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

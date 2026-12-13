@@ -1,0 +1,96 @@
+{
+  "description": "A second blade from the first one out of the shape: three pieces (its end on the cut is on the boundary, not inside)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [2,-1],
+          [2,5]
+        ]
+      },
+      {
+        "type": "LineString",
+        "coordinates": [
+          [2,1],
+          [5,1]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "a",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [2,0],
+              [2,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [2,1],
+              [4,1],
+              [4,4],
+              [2,4],
+              [2,1]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [2,0],
+              [4,0],
+              [4,1],
+              [2,1],
+              [2,0]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

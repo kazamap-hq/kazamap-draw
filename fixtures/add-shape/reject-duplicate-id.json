@@ -1,0 +1,31 @@
+{
+  "description": "Refused when createId returns an id in use",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,40],
+            [5,40]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Point",
+      "coordinates": [0,0]
+    },
+    "id": "line"
+  },
+  "expected": {
+    "reason": "duplicate-id"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "description": "A part of a MultiPoint goes",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpt",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [0,30],
+            [1,30]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "part",
+      "featureId": "mpt",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "part",
+        "featureId": "mpt",
+        "path": [0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpt",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPoint",
+            "coordinates": [
+              [1,30]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [],
+    "removedFeatures": false
+  }
+}

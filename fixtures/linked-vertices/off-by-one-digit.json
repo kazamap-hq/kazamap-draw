@@ -1,0 +1,56 @@
+{
+  "description": "Nothing is linked to a position that differs in its last digit (equality only)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10.000001,0],
+              [20,0],
+              [20,10],
+              [10,10.000001],
+              [10.000001,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "a",
+      "path": [0,1]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "a",
+      "path": [0,2]
+    }
+  ],
+  "args": {},
+  "expected": []
+}

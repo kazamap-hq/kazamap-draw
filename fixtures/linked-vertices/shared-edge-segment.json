@@ -1,0 +1,62 @@
+{
+  "description": "A shared edge links both ends in the neighbour, whichever way its ring runs",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10,10],
+              [20,10],
+              [20,0],
+              [10,0],
+              [10,10]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "segment",
+      "featureId": "a",
+      "path": [0,1]
+    }
+  ],
+  "args": {},
+  "expected": [
+    {
+      "kind": "vertex",
+      "featureId": "b",
+      "path": [0,0]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "b",
+      "path": [0,3]
+    }
+  ]
+}

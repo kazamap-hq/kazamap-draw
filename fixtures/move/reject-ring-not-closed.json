@@ -1,0 +1,39 @@
+{
+  "description": "Does not edit a ring that is not closed",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "open",
+        "properties": {
+          "name": "open"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "open",
+      "path": [0,1]
+    }
+  ],
+  "args": {
+    "delta": [1,1]
+  },
+  "expected": {
+    "reason": "ring-not-closed"
+  }
+}

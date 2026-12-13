@@ -1,0 +1,54 @@
+{
+  "description": "Refused: only the parts of the first shape are selected",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [4,0],
+                [4,4],
+                [0,4],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [1,1],
+                [2,1],
+                [2,2],
+                [1,2],
+                [1,1]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      },
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-polygons"
+  }
+}

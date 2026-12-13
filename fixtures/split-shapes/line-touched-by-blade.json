@@ -1,0 +1,62 @@
+{
+  "description": "A blade that ends on the line (a T): the line is cut there",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "l",
+        "properties": {
+          "name": "l"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [10,0]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "l",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [4,3],
+          [4,0]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "l",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [4,0]
+          ]
+        },
+        {
+          "type": "LineString",
+          "coordinates": [
+            [4,0],
+            [10,0]
+          ]
+        }
+      ]
+    }
+  ]
+}

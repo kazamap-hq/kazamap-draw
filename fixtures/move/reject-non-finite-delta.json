@@ -1,0 +1,50 @@
+{
+  "description": "Refuses a delta that is not a finite number",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "poly",
+      "path": [0,0]
+    }
+  ],
+  "args": {
+    "delta": [
+      1,
+      null
+    ]
+  },
+  "expected": {
+    "reason": "invalid-number"
+  }
+}

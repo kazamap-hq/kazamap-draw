@@ -1,0 +1,76 @@
+{
+  "description": "Joining the only part of a MultiLineString to a LineString removes the MultiLineString feature",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [1,0],
+              [1,1]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1,0],
+              [1,1]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "description": "A clockwise polygon becomes a counterclockwise closed ring",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [0,0],
+          [1,1],
+          [1,0]
+        ]
+      ]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "new",
+          "properties": {},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [1,0],
+                [1,1],
+                [0,0]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "new",
+        "path": []
+      }
+    ],
+    "placement": "feature",
+    "featureId": "new"
+  }
+}

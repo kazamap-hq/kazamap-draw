@@ -1,0 +1,97 @@
+{
+  "description": "A hole is allowed without new features",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "keep me"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [6,6],
+          [8,6],
+          [8,8]
+        ]
+      ]
+    },
+    "target": "poly",
+    "allowNewFeature": false
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "poly",
+          "properties": {
+            "name": "keep me"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,4],
+                [4,4],
+                [4,2],
+                [2,2]
+              ],
+              [
+                [6,6],
+                [8,8],
+                [8,6],
+                [6,6]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "ring",
+        "featureId": "poly",
+        "path": [2]
+      }
+    ],
+    "placement": "hole",
+    "featureId": "poly"
+  }
+}

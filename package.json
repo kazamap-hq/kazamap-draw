@@ -1,0 +1,79 @@
+{
+  "name": "@kazamap/draw",
+  "version": "0.1.1",
+  "description": "Headless GeoJSON shape editor for MapLibre GL JS (polygons with holes, Multi* geometries).",
+  "keywords": [
+    "maplibre",
+    "maplibre-gl",
+    "geojson",
+    "draw",
+    "editor",
+    "polygon",
+    "headless"
+  ],
+  "homepage": "https://github.com/kazamap-hq/kazamap-draw#readme",
+  "bugs": {
+    "url": "https://github.com/kazamap-hq/kazamap-draw/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "tasuku kazama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kazamap-hq/kazamap-draw.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit && tsc -p e2e --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "clean": "tsc -b --clean",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "@turf/area": "^7.4.0",
+    "@turf/boolean-clockwise": "^7.4.0",
+    "@turf/boolean-point-in-polygon": "^7.4.0",
+    "@turf/circle": "^7.4.0",
+    "@turf/difference": "^7.4.0",
+    "@turf/distance": "^7.4.0",
+    "@turf/intersect": "^7.4.0",
+    "@turf/length": "^7.4.0",
+    "@turf/line-intersect": "^7.4.0",
+    "@turf/line-split": "^7.4.0",
+    "@turf/union": "^7.4.0",
+    "@types/geojson": "^7946.0.16",
+    "flatbush": "^4.6.2"
+  },
+  "peerDependencies": {
+    "maplibre-gl": "^5.24.0 || ^6.0.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "7946.0.16",
+    "@types/node": "24.19.0",
+    "@vitest/browser-playwright": "5.0.2",
+    "maplibre-gl": "6.11.0",
+    "playwright": "1.63.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "vite": "8.0.16",
+    "vitest": "5.0.2"
+  }
+}

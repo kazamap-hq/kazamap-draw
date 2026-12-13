@@ -1,0 +1,151 @@
+{
+  "description": "Selected items of features not touched are kept",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "l",
+        "properties": {
+          "name": "l"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,9],
+            [1,9]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "a",
+      "path": []
+    },
+    {
+      "kind": "vertex",
+      "featureId": "l",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "as": "multi",
+    "cuts": [
+      {
+        "featureId": "a",
+        "part": 0,
+        "pieces": [
+          {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [2,0],
+                [2,4],
+                [0,4],
+                [0,0]
+              ]
+            ]
+          },
+          {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [2,0],
+                [4,0],
+                [4,4],
+                [2,4],
+                [2,0]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {
+            "name": "a"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [2,0],
+                  [2,4],
+                  [0,4],
+                  [0,0]
+                ]
+              ],
+              [
+                [
+                  [2,0],
+                  [4,0],
+                  [4,4],
+                  [2,4],
+                  [2,0]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "l",
+          "properties": {
+            "name": "l"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,9],
+              [1,9]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "l",
+        "path": [0]
+      },
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

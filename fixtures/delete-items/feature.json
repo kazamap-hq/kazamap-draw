@@ -1,0 +1,94 @@
+{
+  "description": "A whole feature goes; the selection keeps other features' items",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "keep me"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,40],
+            [5,40]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "poly",
+      "path": []
+    },
+    {
+      "kind": "vertex",
+      "featureId": "line",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "poly",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,40],
+              [5,40]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "line",
+        "path": [0]
+      }
+    ],
+    "removedFeatures": true
+  }
+}

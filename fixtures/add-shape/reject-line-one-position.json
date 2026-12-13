@@ -1,0 +1,20 @@
+{
+  "description": "A line of one distinct position has too few vertices",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "LineString",
+      "coordinates": [
+        [1,1],
+        [1,1]
+      ]
+    }
+  },
+  "expected": {
+    "reason": "too-few-vertices"
+  }
+}

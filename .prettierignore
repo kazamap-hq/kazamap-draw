@@ -1,0 +1,15 @@
+# Generated
+dist
+node_modules
+package-lock.json
+*.tsbuildinfo
+
+# The golden fixtures are written by golden.test.ts in its own layout (Format)
+fixtures
+
+# Markdown is written by hand (prettier pads the tables)
+*.md
+
+# Editor settings
+*.code-workspace
+.claude

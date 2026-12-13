@@ -1,0 +1,35 @@
+{
+  "description": "No segment starts at the last vertex of a line",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "segment": {
+      "featureId": "line",
+      "path": [3]
+    },
+    "position": [4,0]
+  },
+  "expected": {
+    "reason": "invalid-path"
+  }
+}

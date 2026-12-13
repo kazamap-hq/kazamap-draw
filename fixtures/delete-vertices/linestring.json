@@ -1,0 +1,86 @@
+{
+  "description": "Two points from a LineString. Two points remain",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "line",
+      "path": [3]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "line",
+      "path": [1]
+    },
+    {
+      "kind": "segment",
+      "featureId": "line",
+      "path": [0]
+    },
+    {
+      "kind": "segment",
+      "featureId": "line",
+      "path": [2]
+    }
+  ],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "line",
+        "path": [1]
+      },
+      {
+        "featureId": "line",
+        "path": [2]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {
+            "name": "line"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [3,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "line",
+        "path": [1]
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "description": "A part of a MultiPolygon cut by another part of it (a part is a blade on its own)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {
+          "name": "m"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [4,0],
+                [4,4],
+                [0,4],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [3,1],
+                [6,1],
+                [6,2],
+                [3,2],
+                [3,1]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [0]
+      },
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "m",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,1],
+              [3,1],
+              [3,2],
+              [4,2],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [3,1],
+              [4,1],
+              [4,2],
+              [3,2],
+              [3,1]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

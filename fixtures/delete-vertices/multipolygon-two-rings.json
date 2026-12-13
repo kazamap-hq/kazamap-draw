@@ -1,0 +1,128 @@
+{
+  "description": "Deletes from two rings of the same feature",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpoly",
+        "properties": {
+          "name": "mpoly"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [4,0],
+                [4,4],
+                [0,4],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [10,0],
+                [14,0],
+                [14,4],
+                [10,4],
+                [10,0]
+              ],
+              [
+                [11,1],
+                [11,2],
+                [12,2],
+                [12,1],
+                [11,1]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "segment",
+      "featureId": "mpoly",
+      "path": [1,1,3]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "mpoly",
+      "path": [1,0,3]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "mpoly",
+      "path": [0,0,2]
+    }
+  ],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "mpoly",
+        "path": [1,0,1]
+      },
+      {
+        "featureId": "mpoly",
+        "path": [1,1,0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpoly",
+          "properties": {
+            "name": "mpoly"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [4,0],
+                  [4,4],
+                  [0,4],
+                  [0,0]
+                ]
+              ],
+              [
+                [
+                  [10,0],
+                  [14,4],
+                  [10,4],
+                  [10,0]
+                ],
+                [
+                  [11,2],
+                  [12,2],
+                  [12,1],
+                  [11,2]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "mpoly",
+        "path": [1,0,2]
+      },
+      {
+        "kind": "vertex",
+        "featureId": "mpoly",
+        "path": [0,0,2]
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "description": "A whole MultiLineString joins all its parts; it stays a MultiLineString with one part",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {
+          "name": "m"
+        },
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0]
+            ],
+            [
+              [2,0],
+              [3,0]
+            ],
+            [
+              [1,0],
+              [2,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "m",
+      "path": []
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {
+            "name": "m"
+          },
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,0],
+                [1,0],
+                [2,0],
+                [3,0]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      }
+    ]
+  }
+}

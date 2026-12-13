@@ -1,0 +1,68 @@
+{
+  "description": "A point drawn where only polygons are allowed",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,1],
+              [0,1],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "after": {
+      "value": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "a",
+            "properties": {},
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [0,0],
+                  [1,0],
+                  [1,1],
+                  [0,1],
+                  [0,0]
+                ]
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "id": "new",
+            "properties": {},
+            "geometry": {
+              "type": "Point",
+              "coordinates": [3,3]
+            }
+          }
+        ]
+      },
+      "selection": []
+    },
+    "allowed": [
+      "Polygon",
+      "MultiPolygon"
+    ]
+  },
+  "expected": {
+    "reason": "type-not-allowed"
+  }
+}

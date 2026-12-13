@@ -1,0 +1,87 @@
+{
+  "description": "The outer ring of a MultiPolygon part takes the part with it",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpoly",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,4],
+                [4,4],
+                [4,2],
+                [2,2]
+              ]
+            ],
+            [
+              [
+                [20,0],
+                [30,0],
+                [30,10],
+                [20,10],
+                [20,0]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "ring",
+      "featureId": "mpoly",
+      "path": [0,0]
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "ring",
+        "featureId": "mpoly",
+        "path": [0,0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpoly",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [20,0],
+                  [30,0],
+                  [30,10],
+                  [20,10],
+                  [20,0]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [],
+    "removedFeatures": false
+  }
+}

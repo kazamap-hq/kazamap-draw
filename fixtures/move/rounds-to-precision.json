@@ -1,0 +1,64 @@
+{
+  "description": "Rounds only the moved coordinates (7 decimal places by default)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "line",
+      "path": [1]
+    }
+  ],
+  "args": {
+    "delta": [0.123456789,-0.987654321]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {
+            "name": "line"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1.1234568,-0.9876543],
+              [2,0],
+              [3,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "line",
+        "path": [1]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "description": "A corner shared with a neighbouring polygon links the neighbour's vertex (its first one, with the closing position)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10,0],
+              [20,0],
+              [20,10],
+              [10,10],
+              [10,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "a",
+      "path": [0,1]
+    }
+  ],
+  "args": {},
+  "expected": [
+    {
+      "kind": "vertex",
+      "featureId": "b",
+      "path": [0,0]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "description": "With the inner polygon selected first, the result goes in its feature",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "outer"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {
+          "name": "inner"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [2,2],
+              [5,2],
+              [5,5],
+              [2,5],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "b",
+          "properties": {
+            "name": "inner"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,5],
+                [5,5],
+                [5,2],
+                [2,2]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      }
+    ]
+  }
+}

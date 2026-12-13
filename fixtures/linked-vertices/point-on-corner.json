@@ -1,0 +1,78 @@
+{
+  "description": "A Point and a MultiPoint on a corner are linked; a line through the corner without a vertex there is not",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "pt",
+        "properties": {},
+        "geometry": {
+          "type": "Point",
+          "coordinates": [10,10]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "mp",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [5,5],
+            [10,10]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ln",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [5,10],
+            [15,10]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "a",
+      "path": [0,2]
+    }
+  ],
+  "args": {},
+  "expected": [
+    {
+      "kind": "vertex",
+      "featureId": "pt",
+      "path": []
+    },
+    {
+      "kind": "vertex",
+      "featureId": "mp",
+      "path": [1]
+    }
+  ]
+}

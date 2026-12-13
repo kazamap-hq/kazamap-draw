@@ -1,0 +1,83 @@
+{
+  "description": "Finished on the far end of the other line: it is joined turned around, the line started from keeps its direction",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [10,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {
+          "name": "b"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [20,0],
+            [30,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [10,0],
+      [30,5],
+      [30,0]
+    ],
+    "start": {
+      "featureId": "a",
+      "path": [1]
+    },
+    "end": {
+      "featureId": "b",
+      "path": [1]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {
+            "name": "a"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [10,0],
+              [30,5],
+              [30,0],
+              [20,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "description": "Vertices the selection moves already are not added again; the rest are",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10,0],
+              [20,0],
+              [20,10],
+              [10,10],
+              [10,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "pt",
+        "properties": {},
+        "geometry": {
+          "type": "Point",
+          "coordinates": [10,0]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "mp",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [10,0],
+            [30,30]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "a",
+      "path": [0,1]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "b",
+      "path": [0,0]
+    },
+    {
+      "kind": "feature",
+      "featureId": "pt",
+      "path": []
+    }
+  ],
+  "args": {},
+  "expected": [
+    {
+      "kind": "vertex",
+      "featureId": "mp",
+      "path": [0]
+    }
+  ]
+}

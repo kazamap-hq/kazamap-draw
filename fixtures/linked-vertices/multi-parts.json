@@ -1,0 +1,72 @@
+{
+  "description": "Vertices of other parts of a MultiPolygon and of a MultiLineString link too",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [10,10],
+                [20,10],
+                [20,20],
+                [10,10]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ml",
+        "properties": {},
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,20],
+              [5,20]
+            ],
+            [
+              [5,20],
+              [10,10]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "m",
+      "path": [0,0,2]
+    }
+  ],
+  "args": {},
+  "expected": [
+    {
+      "kind": "vertex",
+      "featureId": "m",
+      "path": [1,0,0]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "ml",
+      "path": [1,1]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "description": "Moves a whole ring (a hole)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "ring",
+      "featureId": "poly",
+      "path": [1]
+    }
+  ],
+  "args": {
+    "delta": [1,1]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "poly",
+          "properties": {
+            "name": "poly"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [3,3],
+                [3,5],
+                [5,5],
+                [5,3],
+                [3,3]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "ring",
+        "featureId": "poly",
+        "path": [1]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "description": "A Point's vertex cannot be deleted (deleting the whole feature is a separate operation)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "pt",
+        "properties": {
+          "name": "pt"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [5,5]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "pt",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-vertices"
+  }
+}

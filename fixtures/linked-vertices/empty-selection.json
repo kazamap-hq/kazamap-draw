@@ -1,0 +1,45 @@
+{
+  "description": "Nothing selected, nothing linked",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10,0],
+              [20,0],
+              [20,10],
+              [10,10],
+              [10,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {},
+  "expected": []
+}

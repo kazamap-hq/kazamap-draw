@@ -1,0 +1,38 @@
+{
+  "description": "Does not delete from a ring that is not closed",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "open",
+        "properties": {
+          "name": "open"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "open",
+        "path": [0,1]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "ring-not-closed"
+  }
+}

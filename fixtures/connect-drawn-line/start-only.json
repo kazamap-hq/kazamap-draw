@@ -1,0 +1,62 @@
+{
+  "description": "Started on a line's end: that line is drawn on (as ExtendLine)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [10,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [10,0],
+      [15,5]
+    ],
+    "start": {
+      "featureId": "a",
+      "path": [1]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {
+            "name": "a"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [10,0],
+              [15,5]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

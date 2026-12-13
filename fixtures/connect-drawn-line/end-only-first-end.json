@@ -1,0 +1,62 @@
+{
+  "description": "Finished on a line's first end: the drawn points go before it, so the line keeps its direction",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [10,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [-5,5],
+      [0,0]
+    ],
+    "end": {
+      "featureId": "a",
+      "path": [0]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {
+            "name": "a"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [-5,5],
+              [0,0],
+              [10,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

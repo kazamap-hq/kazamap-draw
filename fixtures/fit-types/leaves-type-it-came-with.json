@@ -1,0 +1,65 @@
+{
+  "description": "A feature that came in with a type not allowed, edited without changing its type: left as it is",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "l",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,1]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "after": {
+      "value": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "l",
+            "properties": {},
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [0,0],
+                [2,2]
+              ]
+            }
+          }
+        ]
+      },
+      "selection": []
+    },
+    "allowed": [
+      "Polygon"
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "l",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [2,2]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": []
+  }
+}

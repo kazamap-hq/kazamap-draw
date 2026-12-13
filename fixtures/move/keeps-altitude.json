@@ -1,0 +1,60 @@
+{
+  "description": "The third value (altitude) stays as it is",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "linez",
+        "properties": {
+          "name": "linez"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0,100],
+            [1,0,120.5]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "linez",
+      "path": []
+    }
+  ],
+  "args": {
+    "delta": [1,1]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "linez",
+          "properties": {
+            "name": "linez"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [1,1,100],
+              [2,1,120.5]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "linez",
+        "path": []
+      }
+    ]
+  }
+}

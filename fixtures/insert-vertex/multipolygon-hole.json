@@ -1,0 +1,103 @@
+{
+  "description": "A hole of a MultiPolygon",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpoly",
+        "properties": {
+          "name": "mpoly"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [4,0],
+                [4,4],
+                [0,4],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [10,0],
+                [14,0],
+                [14,4],
+                [10,4],
+                [10,0]
+              ],
+              [
+                [11,1],
+                [11,2],
+                [12,2],
+                [12,1],
+                [11,1]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "segment": {
+      "featureId": "mpoly",
+      "path": [1,1,0]
+    },
+    "position": [11,1.5]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpoly",
+          "properties": {
+            "name": "mpoly"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [4,0],
+                  [4,4],
+                  [0,4],
+                  [0,0]
+                ]
+              ],
+              [
+                [
+                  [10,0],
+                  [14,0],
+                  [14,4],
+                  [10,4],
+                  [10,0]
+                ],
+                [
+                  [11,1],
+                  [11,1.5],
+                  [11,2],
+                  [12,2],
+                  [12,1],
+                  [11,1]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [],
+    "vertex": {
+      "featureId": "mpoly",
+      "path": [1,1,1]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "description": "A type that is not Multi* has no parts",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "part",
+      "featureId": "poly",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "delta": [1,1]
+  },
+  "expected": {
+    "reason": "invalid-path"
+  }
+}

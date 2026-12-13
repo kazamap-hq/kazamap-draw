@@ -1,0 +1,50 @@
+{
+  "description": "No allowed types given (null): anything goes",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "args": {
+    "after": {
+      "value": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "l",
+            "properties": {},
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [0,0],
+                [1,1]
+              ]
+            }
+          }
+        ]
+      },
+      "selection": []
+    },
+    "allowed": null
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "l",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1,1]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": []
+  }
+}

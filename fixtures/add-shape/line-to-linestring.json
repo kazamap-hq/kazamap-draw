@@ -1,0 +1,71 @@
+{
+  "description": "A line with a LineString target is a new feature",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,40],
+            [5,40]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "LineString",
+      "coordinates": [
+        [0,41],
+        [5,41]
+      ]
+    },
+    "target": "line"
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,40],
+              [5,40]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "new",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,41],
+              [5,41]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "new",
+        "path": []
+      }
+    ],
+    "placement": "feature",
+    "featureId": "new"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "description": "Between two parts of the same MultiLineString: they are joined within it (one part left)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {
+          "name": "m"
+        },
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,10],
+              [10,10]
+            ],
+            [
+              [20,10],
+              [30,10]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [10,10],
+      [15,12],
+      [20,10]
+    ],
+    "start": {
+      "featureId": "m",
+      "path": [0,1]
+    },
+    "end": {
+      "featureId": "m",
+      "path": [1,0]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {
+            "name": "m"
+          },
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,10],
+                [10,10],
+                [15,12],
+                [20,10],
+                [30,10]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      }
+    ]
+  }
+}

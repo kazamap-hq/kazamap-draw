@@ -1,0 +1,114 @@
+{
+  "description": "Deletes 2 vertices from a pentagon. A segment selection is dropped when an end is gone, and the rest get new paths",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "penta",
+        "properties": {
+          "name": "penta"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [2,0],
+              [3,2],
+              [1,3],
+              [-1,2],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "penta",
+      "path": [0,1]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "penta",
+      "path": [0,3]
+    },
+    {
+      "kind": "segment",
+      "featureId": "penta",
+      "path": [0,4]
+    },
+    {
+      "kind": "segment",
+      "featureId": "penta",
+      "path": [0,2]
+    },
+    {
+      "kind": "segment",
+      "featureId": "penta",
+      "path": [0,0]
+    },
+    {
+      "kind": "ring",
+      "featureId": "penta",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "penta",
+        "path": [0,1]
+      },
+      {
+        "featureId": "penta",
+        "path": [0,2]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "penta",
+          "properties": {
+            "name": "penta"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [1,3],
+                [-1,2],
+                [0,0]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "penta",
+        "path": [0,1]
+      },
+      {
+        "kind": "segment",
+        "featureId": "penta",
+        "path": [0,2]
+      },
+      {
+        "kind": "ring",
+        "featureId": "penta",
+        "path": [0]
+      }
+    ]
+  }
+}

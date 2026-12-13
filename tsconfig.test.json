@@ -1,0 +1,12 @@
+{
+  // For type-checking the tests (no output). Only the tests use the node types
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": ["src", "fixtures"],
+  "exclude": []
+}

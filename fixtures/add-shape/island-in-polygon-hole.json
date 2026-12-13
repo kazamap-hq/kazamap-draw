@@ -1,0 +1,106 @@
+{
+  "description": "A polygon inside a hole of the target Polygon is a new feature (a Polygon has no parts)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "keep me"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [2.5,2.5],
+          [3.5,2.5],
+          [3.5,3.5]
+        ]
+      ]
+    },
+    "target": "poly"
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "poly",
+          "properties": {
+            "name": "keep me"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,4],
+                [4,4],
+                [4,2],
+                [2,2]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "new",
+          "properties": {},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [2.5,2.5],
+                [3.5,2.5],
+                [3.5,3.5],
+                [2.5,2.5]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "new",
+        "path": []
+      }
+    ],
+    "placement": "feature",
+    "featureId": "new"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "description": "The same vertex passed twice counts once",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "line",
+        "path": [1]
+      },
+      {
+        "featureId": "line",
+        "path": [1]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {
+            "name": "line"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [2,0],
+              [3,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": []
+  }
+}

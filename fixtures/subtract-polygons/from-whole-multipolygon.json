@@ -1,0 +1,110 @@
+{
+  "description": "From a whole MultiPolygon: the cut goes through all its parts",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [2,0],
+                [2,2],
+                [0,2],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [3,0],
+                [5,0],
+                [5,2],
+                [3,2],
+                [3,0]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,-1],
+              [4,-1],
+              [4,3],
+              [1,3],
+              [1,-1]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [1,0],
+                  [1,2],
+                  [0,2],
+                  [0,0]
+                ]
+              ],
+              [
+                [
+                  [4,0],
+                  [5,0],
+                  [5,2],
+                  [4,2],
+                  [4,0]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      }
+    ]
+  }
+}

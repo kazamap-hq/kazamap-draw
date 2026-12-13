@@ -1,0 +1,76 @@
+{
+  "description": "A new LineString with a vertex selected, only MultiLineString allowed: the vertex' path gets the part 0",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "args": {
+    "after": {
+      "value": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "l",
+            "properties": {},
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [0,0],
+                [1,1]
+              ]
+            }
+          }
+        ]
+      },
+      "selection": [
+        {
+          "kind": "vertex",
+          "featureId": "l",
+          "path": [1]
+        },
+        {
+          "kind": "segment",
+          "featureId": "l",
+          "path": [0]
+        }
+      ]
+    },
+    "allowed": [
+      "MultiLineString"
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "l",
+          "properties": {},
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,0],
+                [1,1]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "l",
+        "path": [0,1]
+      },
+      {
+        "kind": "segment",
+        "featureId": "l",
+        "path": [0,0]
+      }
+    ]
+  }
+}

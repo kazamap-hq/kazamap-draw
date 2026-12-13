@@ -1,0 +1,40 @@
+{
+  "description": "Nothing to cut with",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ],
+    "blades": []
+  },
+  "expected": {
+    "reason": "no-blade"
+  }
+}

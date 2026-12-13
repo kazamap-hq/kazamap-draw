@@ -1,0 +1,137 @@
+{
+  "description": "A vertex and a segment pick the polygons they are in; untouched selected features stay selected",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [2,0],
+              [2,2],
+              [0,2],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,1],
+              [3,1],
+              [3,3],
+              [1,3],
+              [1,1]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "c",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [9,9],
+              [10,9],
+              [10,10],
+              [9,10],
+              [9,9]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "c",
+      "path": []
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "vertex",
+        "featureId": "a",
+        "path": [0,1]
+      },
+      {
+        "kind": "segment",
+        "featureId": "b",
+        "path": [0,2]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [2,0],
+                [2,1],
+                [3,1],
+                [3,3],
+                [1,3],
+                [1,2],
+                [0,2],
+                [0,0]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "c",
+          "properties": {},
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [9,9],
+                [10,9],
+                [10,10],
+                [9,10],
+                [9,9]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "c",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+# Keeps the actions (pinned to commits in .github/workflows) up to date. A release is proposed only once it is two
+# weeks old, as with every other dependency of this repository
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]

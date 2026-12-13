@@ -1,0 +1,61 @@
+{
+  "description": "Rounds the added position",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "segment": {
+      "featureId": "line",
+      "path": [0]
+    },
+    "position": [0.123456789,4e-10]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "line",
+          "properties": {
+            "name": "line"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [0.1234568,0],
+              [1,0],
+              [2,0],
+              [3,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [],
+    "vertex": {
+      "featureId": "line",
+      "path": [1]
+    }
+  }
+}

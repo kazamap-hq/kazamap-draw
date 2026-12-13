@@ -1,0 +1,43 @@
+{
+  "description": "Refused: one polygon only",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,1],
+              [0,1],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "vertex",
+        "featureId": "a",
+        "path": [0,0]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-polygons"
+  }
+}

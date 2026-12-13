@@ -1,0 +1,128 @@
+{
+  "description": "Three nested: the outer one, a hole, and an island in the hole again (even-odd)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [2,2],
+              [8,2],
+              [8,8],
+              [2,8],
+              [2,2]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "c",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [4,4],
+              [6,4],
+              [6,6],
+              [4,6],
+              [4,4]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "c",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [10,0],
+                  [10,10],
+                  [0,10],
+                  [0,0]
+                ],
+                [
+                  [2,2],
+                  [2,8],
+                  [8,8],
+                  [8,2],
+                  [2,2]
+                ]
+              ],
+              [
+                [
+                  [4,4],
+                  [6,4],
+                  [6,6],
+                  [4,6],
+                  [4,4]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

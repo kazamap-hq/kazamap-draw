@@ -1,0 +1,93 @@
+{
+  "description": "The second line of a MultiLineString. The selection on the first line does not change",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mline",
+        "properties": {
+          "name": "mline"
+        },
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,0],
+              [1,1],
+              [2,0]
+            ],
+            [
+              [5,5],
+              [6,6]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "mline",
+      "path": [0,2]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "mline",
+      "path": [1,1]
+    }
+  ],
+  "args": {
+    "segment": {
+      "featureId": "mline",
+      "path": [1,0]
+    },
+    "position": [5.5,5.5]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mline",
+          "properties": {
+            "name": "mline"
+          },
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,0],
+                [1,1],
+                [2,0]
+              ],
+              [
+                [5,5],
+                [5.5,5.5],
+                [6,6]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "mline",
+        "path": [0,2]
+      },
+      {
+        "kind": "vertex",
+        "featureId": "mline",
+        "path": [1,2]
+      }
+    ],
+    "vertex": {
+      "featureId": "mline",
+      "path": [1,1]
+    }
+  }
+}

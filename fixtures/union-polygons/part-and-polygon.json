@@ -1,0 +1,138 @@
+{
+  "description": "A part of a MultiPolygon and a Polygon: the result takes the part's place, the other parts stay and the parts are selected",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [-5,-5],
+                [-4,-5],
+                [-4,-4],
+                [-5,-4],
+                [-5,-5]
+              ]
+            ],
+            [
+              [
+                [0,0],
+                [2,0],
+                [2,2],
+                [0,2],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [10,10],
+                [11,10],
+                [11,11],
+                [10,11],
+                [10,10]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,1],
+              [3,1],
+              [3,3],
+              [1,3],
+              [1,1]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "feature",
+      "featureId": "b",
+      "path": []
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      },
+      {
+        "kind": "feature",
+        "featureId": "b",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [-5,-5],
+                  [-4,-5],
+                  [-4,-4],
+                  [-5,-4],
+                  [-5,-5]
+                ]
+              ],
+              [
+                [
+                  [0,0],
+                  [2,0],
+                  [2,1],
+                  [3,1],
+                  [3,3],
+                  [1,3],
+                  [1,2],
+                  [0,2],
+                  [0,0]
+                ]
+              ],
+              [
+                [
+                  [10,10],
+                  [11,10],
+                  [11,11],
+                  [10,11],
+                  [10,10]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [1]
+      }
+    ]
+  }
+}

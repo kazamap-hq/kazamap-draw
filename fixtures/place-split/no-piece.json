@@ -1,0 +1,101 @@
+{
+  "description": "No piece kept: the part goes, and a feature left with none goes",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {
+          "name": "m"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [5,0],
+                [6,0],
+                [6,1],
+                [5,1],
+                [5,0]
+              ]
+            ],
+            [
+              [
+                [7,0],
+                [8,0],
+                [8,1],
+                [7,1],
+                [7,0]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "as": "multi",
+    "cuts": [
+      {
+        "featureId": "a",
+        "part": 0,
+        "pieces": []
+      },
+      {
+        "featureId": "m",
+        "part": 1,
+        "pieces": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {
+            "name": "m"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [5,0],
+                  [6,0],
+                  [6,1],
+                  [5,1],
+                  [5,0]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": []
+  }
+}

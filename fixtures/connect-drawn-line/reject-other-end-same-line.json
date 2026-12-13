@@ -1,0 +1,41 @@
+{
+  "description": "Finished on the other end of the line it started from: it would close a ring",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [10,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [10,0],
+      [5,5],
+      [0,0]
+    ],
+    "start": {
+      "featureId": "a",
+      "path": [1]
+    },
+    "end": {
+      "featureId": "a",
+      "path": [0]
+    }
+  },
+  "expected": {
+    "reason": "closes-ring"
+  }
+}

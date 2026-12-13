@@ -1,0 +1,37 @@
+# Every check that runs locally, on each push to main and each pull request. Its badge is in the README
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build
+      # Type-checks the package, its tests and the E2E tests
+      - run: npm run typecheck
+      # Golden fixtures, the fake map, the public API report
+      - run: npm test
+      - name: Install Chromium for the E2E tests
+        run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e

@@ -1,0 +1,49 @@
+{
+  "description": "A sliver that rounding collapses",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [0.001,-1],
+          [0.001,5]
+        ]
+      }
+    ],
+    "precision": 2
+  },
+  "expected": {
+    "reason": "degenerate-result"
+  }
+}

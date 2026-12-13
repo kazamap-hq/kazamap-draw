@@ -1,0 +1,114 @@
+{
+  "description": "A polygon inside a part of the target MultiPolygon is a hole of that part",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpoly",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,4],
+                [4,4],
+                [4,2],
+                [2,2]
+              ]
+            ],
+            [
+              [
+                [20,0],
+                [30,0],
+                [30,10],
+                [20,10],
+                [20,0]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [22,2],
+          [24,2],
+          [24,4]
+        ]
+      ]
+    },
+    "target": "mpoly"
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpoly",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [10,0],
+                  [10,10],
+                  [0,10],
+                  [0,0]
+                ],
+                [
+                  [2,2],
+                  [2,4],
+                  [4,4],
+                  [4,2],
+                  [2,2]
+                ]
+              ],
+              [
+                [
+                  [20,0],
+                  [30,0],
+                  [30,10],
+                  [20,10],
+                  [20,0]
+                ],
+                [
+                  [22,2],
+                  [24,4],
+                  [24,2],
+                  [22,2]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "ring",
+        "featureId": "mpoly",
+        "path": [1,1]
+      }
+    ],
+    "placement": "hole",
+    "featureId": "mpoly"
+  }
+}

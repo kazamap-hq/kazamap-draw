@@ -1,0 +1,87 @@
+{
+  "description": "A whole MultiPolygon: its overlapping parts become one (it stays a MultiPolygon)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {
+          "name": "m"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [2,0],
+                [2,2],
+                [0,2],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [1,1],
+                [3,1],
+                [3,3],
+                [1,3],
+                [1,1]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {
+            "name": "m"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [2,0],
+                  [2,1],
+                  [3,1],
+                  [3,3],
+                  [1,3],
+                  [1,2],
+                  [0,2],
+                  [0,0]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "m",
+        "path": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "description": "A point type has no segments",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpt",
+        "properties": {
+          "name": "mpt"
+        },
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [0,0],
+            [1,1],
+            [2,2]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "segment",
+      "featureId": "mpt",
+      "path": [0]
+    }
+  ],
+  "args": {
+    "delta": [1,1]
+  },
+  "expected": {
+    "reason": "invalid-path"
+  }
+}

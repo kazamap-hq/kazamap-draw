@@ -1,0 +1,50 @@
+{
+  "description": "Refuses if a closed ring would drop below 4 positions (the shape is unchanged)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "poly",
+        "path": [1,0]
+      },
+      {
+        "featureId": "poly",
+        "path": [1,1]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-vertices"
+  }
+}

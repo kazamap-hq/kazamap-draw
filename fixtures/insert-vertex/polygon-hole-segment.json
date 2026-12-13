@@ -1,0 +1,128 @@
+{
+  "description": "Adds a vertex on a hole segment. Later vertex paths shift by one, and the split segment becomes two",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "poly",
+      "path": [1,2]
+    },
+    {
+      "kind": "segment",
+      "featureId": "poly",
+      "path": [1,1]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "poly",
+      "path": [0,1]
+    },
+    {
+      "kind": "ring",
+      "featureId": "poly",
+      "path": [1]
+    }
+  ],
+  "args": {
+    "segment": {
+      "featureId": "poly",
+      "path": [1,1]
+    },
+    "position": [3,4]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "poly",
+          "properties": {
+            "name": "poly"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [10,0],
+                [10,10],
+                [0,10],
+                [0,0]
+              ],
+              [
+                [2,2],
+                [2,4],
+                [3,4],
+                [4,4],
+                [4,2],
+                [2,2]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "vertex",
+        "featureId": "poly",
+        "path": [1,3]
+      },
+      {
+        "kind": "segment",
+        "featureId": "poly",
+        "path": [1,1]
+      },
+      {
+        "kind": "segment",
+        "featureId": "poly",
+        "path": [1,2]
+      },
+      {
+        "kind": "vertex",
+        "featureId": "poly",
+        "path": [0,1]
+      },
+      {
+        "kind": "ring",
+        "featureId": "poly",
+        "path": [1]
+      }
+    ],
+    "vertex": {
+      "featureId": "poly",
+      "path": [1,2]
+    }
+  }
+}

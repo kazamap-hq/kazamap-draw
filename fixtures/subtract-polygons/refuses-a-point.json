@@ -1,0 +1,52 @@
+{
+  "description": "Refused: a point is selected",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,1],
+              [0,1],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "p",
+        "properties": {},
+        "geometry": {
+          "type": "Point",
+          "coordinates": [0,0]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "p",
+        "path": []
+      }
+    ]
+  },
+  "expected": {
+    "reason": "not-a-polygon"
+  }
+}

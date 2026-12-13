@@ -1,0 +1,88 @@
+{
+  "description": "A blade that ends in the U's notch (outside the shape): it is drawn on out of the notch, not through the shape",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "u",
+        "properties": {
+          "name": "u"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [6,0],
+              [6,6],
+              [4,6],
+              [4,2],
+              [2,2],
+              [2,6],
+              [0,6],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "u",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [3,4],
+          [3,1],
+          [7,1]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "u",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [6,0],
+              [6,1],
+              [3,1],
+              [3,2],
+              [2,2],
+              [2,6],
+              [0,6],
+              [0,0]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [3,1],
+              [6,1],
+              [6,6],
+              [4,6],
+              [4,2],
+              [3,2],
+              [3,1]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

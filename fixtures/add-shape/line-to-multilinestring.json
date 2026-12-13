@@ -1,0 +1,67 @@
+{
+  "description": "A line with a MultiLineString target is a new part",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mline",
+        "properties": {},
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,20],
+              [5,20]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "LineString",
+      "coordinates": [
+        [0,21],
+        [5,21]
+      ]
+    },
+    "target": "mline"
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mline",
+          "properties": {},
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,20],
+                [5,20]
+              ],
+              [
+                [0,21],
+                [5,21]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "mline",
+        "path": [1]
+      }
+    ],
+    "placement": "part",
+    "featureId": "mline"
+  }
+}

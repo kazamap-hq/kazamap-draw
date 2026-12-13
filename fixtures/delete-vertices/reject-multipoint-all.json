@@ -1,0 +1,43 @@
+{
+  "description": "Cannot delete every point of a MultiPoint",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpt",
+        "properties": {
+          "name": "mpt"
+        },
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [0,0],
+            [1,1],
+            [2,2]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "mpt",
+        "path": [0]
+      },
+      {
+        "featureId": "mpt",
+        "path": [1]
+      },
+      {
+        "featureId": "mpt",
+        "path": [2]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-vertices"
+  }
+}

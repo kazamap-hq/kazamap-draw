@@ -1,0 +1,97 @@
+{
+  "description": "A U-shaped polygon cut across both arms: three pieces",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "u",
+        "properties": {
+          "name": "u"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [6,0],
+              [6,6],
+              [4,6],
+              [4,2],
+              [2,2],
+              [2,6],
+              [0,6],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "u",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [-1,4],
+          [7,4]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "u",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [6,0],
+              [6,4],
+              [4,4],
+              [4,2],
+              [2,2],
+              [2,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [4,4],
+              [6,4],
+              [6,6],
+              [4,6],
+              [4,4]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,4],
+              [2,4],
+              [2,6],
+              [0,6],
+              [0,4]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

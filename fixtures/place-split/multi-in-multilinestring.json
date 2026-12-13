@@ -1,0 +1,96 @@
+{
+  "description": "`multi` in a MultiLineString: the pieces take the part's place",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "ml",
+        "properties": {
+          "name": "ml"
+        },
+        "geometry": {
+          "type": "MultiLineString",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0]
+            ],
+            [
+              [0,2],
+              [4,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "as": "multi",
+    "cuts": [
+      {
+        "featureId": "ml",
+        "part": 0,
+        "pieces": [
+          {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [2,0]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [2,0],
+              [4,0]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "ml",
+          "properties": {
+            "name": "ml"
+          },
+          "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [0,0],
+                [2,0]
+              ],
+              [
+                [2,0],
+                [4,0]
+              ],
+              [
+                [0,2],
+                [4,2]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "ml",
+        "path": [0]
+      },
+      {
+        "kind": "part",
+        "featureId": "ml",
+        "path": [1]
+      }
+    ]
+  }
+}

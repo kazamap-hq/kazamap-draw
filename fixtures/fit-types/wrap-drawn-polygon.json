@@ -1,0 +1,134 @@
+{
+  "description": "A polygon drawn as a new feature where only MultiPolygon is allowed: a MultiPolygon of one part (ST_Multi)",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [1,0],
+                [1,1],
+                [0,1],
+                [0,0]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "after": {
+      "value": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "a",
+            "properties": {},
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [0,0],
+                    [1,0],
+                    [1,1],
+                    [0,1],
+                    [0,0]
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "id": "new",
+            "properties": {},
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [0,0],
+                  [1,0],
+                  [1,1],
+                  [0,1],
+                  [0,0]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "selection": [
+        {
+          "kind": "feature",
+          "featureId": "new",
+          "path": []
+        }
+      ]
+    },
+    "allowed": [
+      "MultiPolygon"
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [1,0],
+                  [1,1],
+                  [0,1],
+                  [0,0]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "new",
+          "properties": {},
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [1,0],
+                  [1,1],
+                  [0,1],
+                  [0,0]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "new",
+        "path": []
+      }
+    ]
+  }
+}

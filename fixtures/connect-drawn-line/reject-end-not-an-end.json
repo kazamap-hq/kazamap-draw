@@ -1,0 +1,56 @@
+{
+  "description": "Finished on a vertex that is not an end",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "c",
+        "properties": {
+          "name": "c"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [5,0],
+            [10,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {
+          "name": "b"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [20,0],
+            [30,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [20,0],
+      [5,5],
+      [5,0]
+    ],
+    "start": {
+      "featureId": "b",
+      "path": [0]
+    },
+    "end": {
+      "featureId": "c",
+      "path": [1]
+    }
+  },
+  "expected": {
+    "reason": "not-a-line-end"
+  }
+}

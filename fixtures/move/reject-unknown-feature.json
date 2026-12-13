@@ -1,0 +1,47 @@
+{
+  "description": "Refuses an id that does not exist",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "poly",
+        "properties": {
+          "name": "poly"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [10,0],
+              [10,10],
+              [0,10],
+              [0,0]
+            ],
+            [
+              [2,2],
+              [2,4],
+              [4,4],
+              [4,2],
+              [2,2]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "nope",
+      "path": [0,0]
+    }
+  ],
+  "args": {
+    "delta": [1,1]
+  },
+  "expected": {
+    "reason": "unknown-feature"
+  }
+}

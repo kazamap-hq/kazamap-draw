@@ -1,0 +1,143 @@
+{
+  "description": "`features` from a part of a MultiPolygon: the new feature is a MultiPolygon of one part; the original keeps its other part",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "m",
+        "properties": {
+          "name": "m"
+        },
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [0,0],
+                [4,0],
+                [4,4],
+                [0,4],
+                [0,0]
+              ]
+            ],
+            [
+              [
+                [5,0],
+                [6,0],
+                [6,1],
+                [5,1],
+                [5,0]
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "as": "features",
+    "cuts": [
+      {
+        "featureId": "m",
+        "part": 0,
+        "pieces": [
+          {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [0,0],
+                [2,0],
+                [2,4],
+                [0,4],
+                [0,0]
+              ]
+            ]
+          },
+          {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [2,0],
+                [4,0],
+                [4,4],
+                [2,4],
+                [2,0]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "m",
+          "properties": {
+            "name": "m"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [0,0],
+                  [2,0],
+                  [2,4],
+                  [0,4],
+                  [0,0]
+                ]
+              ],
+              [
+                [
+                  [5,0],
+                  [6,0],
+                  [6,1],
+                  [5,1],
+                  [5,0]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "new-0",
+          "properties": {
+            "name": "m"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [2,0],
+                  [4,0],
+                  [4,4],
+                  [2,4],
+                  [2,0]
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "m",
+        "path": [0]
+      },
+      {
+        "kind": "feature",
+        "featureId": "new-0",
+        "path": []
+      }
+    ]
+  }
+}

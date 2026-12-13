@@ -1,0 +1,23 @@
+{
+  "description": "A position that is not finite",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "LineString",
+      "coordinates": [
+        [0,0],
+        [
+          null,
+          1
+        ]
+      ]
+    }
+  },
+  "expected": {
+    "reason": "invalid-number"
+  }
+}

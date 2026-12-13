@@ -1,0 +1,121 @@
+{
+  "description": "Segments and vertices pick the line they are in; selected items of other features are kept",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [2,0],
+            [2,1]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "c",
+        "properties": {},
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [9,9],
+            [9,8]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "segment",
+      "featureId": "a",
+      "path": [1]
+    },
+    {
+      "kind": "vertex",
+      "featureId": "b",
+      "path": [1]
+    },
+    {
+      "kind": "feature",
+      "featureId": "c",
+      "path": []
+    }
+  ],
+  "args": {
+    "items": [
+      {
+        "kind": "segment",
+        "featureId": "a",
+        "path": [1]
+      },
+      {
+        "kind": "vertex",
+        "featureId": "b",
+        "path": [1]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [1,0],
+              [2,0],
+              [2,1]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "c",
+          "properties": {},
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [9,9],
+              [9,8]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "c",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "description": "A line and a polygon cut by one blade",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "l",
+        "properties": {
+          "name": "l"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [-1,5],
+            [5,5]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      },
+      {
+        "kind": "feature",
+        "featureId": "l",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [2,-1],
+          [2,6]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "a",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [2,0],
+              [2,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [2,0],
+              [4,0],
+              [4,4],
+              [2,4],
+              [2,0]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "l",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "LineString",
+          "coordinates": [
+            [-1,5],
+            [2,5]
+          ]
+        },
+        {
+          "type": "LineString",
+          "coordinates": [
+            [2,5],
+            [5,5]
+          ]
+        }
+      ]
+    }
+  ]
+}

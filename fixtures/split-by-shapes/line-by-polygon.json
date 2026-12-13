@@ -1,0 +1,77 @@
+{
+  "description": "A line cut by a polygon",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "l",
+        "properties": {
+          "name": "l"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,1],
+            [6,1]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [4,4],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "l",
+        "path": []
+      },
+      {
+        "kind": "segment",
+        "featureId": "a",
+        "path": [0,0]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "l",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "LineString",
+          "coordinates": [
+            [0,1],
+            [4,1]
+          ]
+        },
+        {
+          "type": "LineString",
+          "coordinates": [
+            [4,1],
+            [6,1]
+          ]
+        }
+      ]
+    }
+  ]
+}

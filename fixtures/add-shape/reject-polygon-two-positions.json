@@ -1,0 +1,23 @@
+{
+  "description": "A polygon of two distinct positions has too few vertices",
+  "input": {
+    "type": "FeatureCollection",
+    "features": []
+  },
+  "selection": [],
+  "args": {
+    "drawn": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [0,0],
+          [1,1],
+          [0,0]
+        ]
+      ]
+    }
+  },
+  "expected": {
+    "reason": "too-few-vertices"
+  }
+}

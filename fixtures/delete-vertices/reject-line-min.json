@@ -1,0 +1,44 @@
+{
+  "description": "Refuses if a line would drop below 2 points",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "line",
+        "properties": {
+          "name": "line"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [1,0],
+            [2,0],
+            [3,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "line",
+        "path": [0]
+      },
+      {
+        "featureId": "line",
+        "path": [1]
+      },
+      {
+        "featureId": "line",
+        "path": [2]
+      }
+    ]
+  },
+  "expected": {
+    "reason": "too-few-vertices"
+  }
+}

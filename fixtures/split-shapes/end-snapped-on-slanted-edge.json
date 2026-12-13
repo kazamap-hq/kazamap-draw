@@ -1,0 +1,73 @@
+{
+  "description": "An end snapped onto a slanted edge, a hair inside: it cuts there",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "t",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [4,0],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "args": {
+    "items": [
+      {
+        "kind": "feature",
+        "featureId": "t",
+        "path": []
+      }
+    ],
+    "blades": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [1,-1],
+          [1,2.9999999999999996]
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "featureId": "t",
+      "part": 0,
+      "pieces": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [1,0],
+              [4,0],
+              [1,3],
+              [1,0]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [0,0],
+              [1,0],
+              [1,3],
+              [0,4],
+              [0,0]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "description": "Deleting a MultiPoint point removes a part, and later part paths shift",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "mpt",
+        "properties": {
+          "name": "mpt"
+        },
+        "geometry": {
+          "type": "MultiPoint",
+          "coordinates": [
+            [0,0],
+            [1,1],
+            [2,2]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "kind": "vertex",
+      "featureId": "mpt",
+      "path": [0]
+    },
+    {
+      "kind": "part",
+      "featureId": "mpt",
+      "path": [2]
+    },
+    {
+      "kind": "feature",
+      "featureId": "mpt",
+      "path": []
+    }
+  ],
+  "args": {
+    "vertices": [
+      {
+        "featureId": "mpt",
+        "path": [0]
+      }
+    ]
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "mpt",
+          "properties": {
+            "name": "mpt"
+          },
+          "geometry": {
+            "type": "MultiPoint",
+            "coordinates": [
+              [1,1],
+              [2,2]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "part",
+        "featureId": "mpt",
+        "path": [1]
+      },
+      {
+        "kind": "feature",
+        "featureId": "mpt",
+        "path": []
+      }
+    ]
+  }
+}

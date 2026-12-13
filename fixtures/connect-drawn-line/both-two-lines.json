@@ -1,0 +1,83 @@
+{
+  "description": "Started on one line's end and finished on another's: the two lines and the bridge become one, the line started from keeps its feature",
+  "input": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "a",
+        "properties": {
+          "name": "a"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [0,0],
+            [10,0]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b",
+        "properties": {
+          "name": "b"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [20,0],
+            [30,0]
+          ]
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "args": {
+    "positions": [
+      [10,0],
+      [15,3],
+      [20,0]
+    ],
+    "start": {
+      "featureId": "a",
+      "path": [1]
+    },
+    "end": {
+      "featureId": "b",
+      "path": [0]
+    }
+  },
+  "expected": {
+    "value": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "a",
+          "properties": {
+            "name": "a"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [0,0],
+              [10,0],
+              [15,3],
+              [20,0],
+              [30,0]
+            ]
+          }
+        }
+      ]
+    },
+    "selection": [
+      {
+        "kind": "feature",
+        "featureId": "a",
+        "path": []
+      }
+    ]
+  }
+}
