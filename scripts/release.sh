@@ -6,11 +6,12 @@
 #     request "Release vX.Y.Z" with that change. CI runs on it; merge it (rebase) when it passes.
 #
 #   scripts/release.sh publish
-#     After that pull request is merged: checks that CI passed on main's commit, tags it vX.Y.Z, publishes to npm and
-#     creates the GitHub release (which deploys the demo, where there is one). Each of the three is skipped when it is
-#     already done, so after a failure the same command picks up where it stopped.
+#     After that pull request is merged: checks that CI passed on main's commit and pushes the tag vX.Y.Z. The tag
+#     starts the Release workflow (.github/workflows/release.yml), which runs CI on it and stages the version on npm.
+#     Approve it on npmjs.com (2FA), then run this again: it creates the GitHub release (which deploys the demo, where
+#     there is one). Each step is skipped when it is already done, so the same command goes on from where it stopped.
 #
-# Needs git, npm (logged in to the registry) and gh (logged in with write access to the repository).
+# Needs git, npm and gh (logged in with write access to the repository).
 set -eu
 
 cd "$(dirname "$0")/.."
@@ -59,29 +60,31 @@ Prepare() {
 }
 
 Publish() {
-  OnMain
   name="$(Field name)"
   version="$(Field version)"
   tag="v$version"
-  head="$(git rev-parse HEAD)"
 
-  ci="$(gh run list --workflow ci.yml --commit "$head" --json conclusion --jq '.[0].conclusion // "none"')"
-  [ "$ci" = "success" ] || Fail "CI on $head is \"$ci\", not success: wait for it or fix it"
-
+  git fetch --quiet origin "refs/tags/$tag:refs/tags/$tag" 2>/dev/null || true
   if git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then
-    [ "$(git rev-list -n 1 "$tag")" = "$head" ] || Fail "$tag already exists on another commit"
-    echo "$tag: already tagged"
+    echo "$tag: already tagged ($(git rev-list -n 1 "$tag" | cut -c 1-12))"
   else
+    OnMain
+    head="$(git rev-parse HEAD)"
+    ci="$(gh run list --workflow ci.yml --commit "$head" --json conclusion --jq '.[0].conclusion // "none"')"
+    [ "$ci" = "success" ] || Fail "CI on $head is \"$ci\", not success: wait for it or fix it"
     git tag -a "$tag" -m "$tag"
   fi
+  # Pushing the tag starts the Release workflow (release.yml), which stages the version on npm
   git push --quiet origin "refs/tags/$tag"
 
-  if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
-    echo "$name@$version: already on npm"
-  else
-    # prepublishOnly builds dist from a clean tree
-    npm publish
+  if [ -z "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+    run="$(gh run list --workflow release.yml --branch "$tag" --json status,conclusion,url --jq '.[0] | "\(.status) \(.conclusion) \(.url)"' 2>/dev/null || true)"
+    echo "release: $name@$version is not public yet. The Release workflow stages it on npm${run:+ (now: $run)}."
+    echo "release: once it is staged, approve it on npmjs.com (the package's Staged Packages tab, with 2FA), then run"
+    echo "release: scripts/release.sh publish again to create the GitHub release"
+    exit 0
   fi
+  echo "$name@$version: on npm"
 
   if gh release view "$tag" >/dev/null 2>&1; then
     echo "$tag: the GitHub release already exists"
