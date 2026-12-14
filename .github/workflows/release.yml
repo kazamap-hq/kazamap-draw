@@ -1,0 +1,51 @@
+# Stages a release on npm when a version tag (vX.Y.Z, pushed by scripts/release.sh publish) is pushed: every CI check
+# runs on the tag first, then the package is built and sent to npm's staging area with trusted publishing (OIDC, no
+# token). Nothing is public until a maintainer approves it on npmjs.com with 2FA; scripts/release.sh publish, run again
+# after that, creates the GitHub release.
+#
+# npm's trusted publisher for this package names this file (release.yml) and allows staged publishing only
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  stage:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # The OIDC token npm exchanges for the right to stage this package
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check that the tag is the version in package.json
+        run: |
+          version="v$(node -p 'require("./package.json").version')"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME is not the version in package.json ($version)"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run clean && npm run build
+      # npm 11.15 or later (Node 24 has it). With trusted publishing npm adds provenance by itself
+      - run: npm stage publish

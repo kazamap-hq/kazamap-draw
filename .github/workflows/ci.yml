@@ -1,10 +1,12 @@
-# Every check that runs locally, on each push to main and each pull request. Its badge is in the README
+# Every check that runs locally, on each push to main and each pull request, and before a release (release.yml calls
+# it). Its badge is in the README
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
