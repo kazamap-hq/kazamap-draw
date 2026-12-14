@@ -1,5 +1,6 @@
-# Keeps the actions (pinned to commits in .github/workflows) up to date. A release is proposed only once it is two
-# weeks old, as with every other dependency of this repository
+# Keeps the actions (pinned to commits in .github/workflows) and the npm packages up to date. A release is proposed
+# only once it is two weeks old. Security fixes do not wait: they come from Dependabot security updates (enabled in the
+# repository settings), which this cooldown does not hold back
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -11,3 +12,17 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      # Minor and patch releases in one pull request; a major release comes on its own
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # Follows the Node version CI runs on (24), not the newest Node
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
