@@ -30,8 +30,9 @@ jobs:
       - run: npm run build
       # Type-checks the package, its tests and the E2E tests
       - run: npm run typecheck
-      # Golden fixtures, the fake map, the public API report
-      - run: npm test
+      # Golden fixtures, the fake map, the public API report. One file at a time, so the tests that time an
+      # operation against a limit do not compete for the runner's few CPUs with other test files
+      - run: npm test -- --no-file-parallelism
       - name: Install Chromium for the E2E tests
         run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e
