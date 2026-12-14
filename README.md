@@ -59,6 +59,21 @@ The public API is written to [`api-report.md`](api-report.md) (every export with
 `scripts/api-report.test.ts`. A change of the API fails the test until it is accepted with `npx vitest run -u`, so it
 shows in the diff.
 
+### Releasing
+
+[`scripts/release.sh`](scripts/release.sh) does it in two steps, each from an up-to-date `main`:
+
+```bash
+scripts/release.sh prepare minor  # patch (the default), minor or major: opens the pull request "Release vX.Y.Z"
+scripts/release.sh publish        # once that is merged: tags vX.Y.Z, publishes to npm, creates the GitHub release
+```
+
+`prepare` also raises any `@kazamap/*` dependency to its latest version on npm. `publish` stops unless CI passed on
+main's commit, and skips what is already done (the tag, the npm version, the release), so after a failure the same
+command goes on from where it stopped.
+
+react-maplibre-draw takes up a new version of this package in its own `scripts/release.sh prepare`.
+
 ## License
 
 [Apache-2.0](LICENSE)
