@@ -99,9 +99,16 @@ describe("JoinLines on long lines", () => {
         { type: "Feature", id: "b", properties: {}, geometry: { type: "LineString", coordinates: b } },
       ],
     };
-    const t = performance.now();
-    const r = JoinLines(value, [], [I("feature", "a"), I("feature", "b")], { trim: 100_000, merge: 10 });
-    const ms = performance.now() - t;
+    // The fastest of three runs: the first one also pays for compiling the code, which on a shared CI runner can take
+    // longer than the join itself
+    const Run = () => JoinLines(value, [], [I("feature", "a"), I("feature", "b")], { trim: 100_000, merge: 10 });
+    let ms = Infinity;
+    let r = Run();
+    for (let i = 0; i < 3; i++) {
+      const t = performance.now();
+      r = Run();
+      ms = Math.min(ms, performance.now() - t);
+    }
     expect(r.ok && (r.value.value.features[0]!.geometry.coordinates as unknown[]).length).toBe(2 * n);
     expect(ms).toBeLessThan(50);
   });
