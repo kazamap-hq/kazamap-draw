@@ -78,7 +78,7 @@ Publish() {
   git push --quiet origin "refs/tags/$tag"
 
   if [ -z "$(npm view "$name@$version" version 2>/dev/null)" ]; then
-    run="$(gh run list --workflow release.yml --branch "$tag" --json status,conclusion,url --jq '.[0] | "\(.status) \(.conclusion) \(.url)"' 2>/dev/null || true)"
+    run="$(gh run list --workflow release.yml --branch "$tag" --json status,conclusion,url --jq '.[0] // empty | "\(.status)\(if (.conclusion // "") != "" then " " + .conclusion else "" end) \(.url)"' 2>/dev/null || true)"
     echo "release: $name@$version is not public yet. The Release workflow stages it on npm${run:+ (now: $run)}."
     echo "release: once it is staged, approve it on npmjs.com (the package's Staged Packages tab, with 2FA), then run"
     echo "release: scripts/release.sh publish again to create the GitHub release"
