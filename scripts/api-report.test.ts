@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import ts from "typescript";
+// The compiler API of TypeScript 6, installed as "typescript-compiler-api": TypeScript 7 (the native compiler this
+// repository builds with) has no JavaScript compiler API of this kind
+import ts from "typescript-compiler-api";
 import { describe, expect, it } from "vitest";
 
 // The public API of the package, written to api-report.md: every export with its kind and its type, comments left

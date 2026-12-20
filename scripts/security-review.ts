@@ -24,7 +24,9 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import ts from "typescript";
+// The compiler API of TypeScript 6, installed as "typescript-compiler-api": TypeScript 7 (the native compiler this
+// repository builds with) has no JavaScript compiler API of this kind
+import ts from "typescript-compiler-api";
 
 const MODEL = "claude-opus-5-5";
 /** About 600k tokens of diff: well inside the context window, with room for the answer */
