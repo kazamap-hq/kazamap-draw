@@ -59,6 +59,20 @@ The public API is written to [`api-report.md`](api-report.md) (every export with
 `scripts/api-report.test.ts`. A change of the API fails the test until it is accepted with `npx vitest run -u`, so it
 shows in the diff.
 
+### Checks on GitHub
+
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)): format, build, types, the tests and E2E in Chromium on each push to
+  `main` and each pull request
+- **Release** ([`release.yml`](.github/workflows/release.yml)): on a version tag, runs CI on it and stages the version
+  on npm
+- **CodeQL** ([`codeql.yml`](.github/workflows/codeql.yml)): GitHub's static security analysis of the code and the
+  workflows
+- **Security review** ([`security-review.yml`](.github/workflows/security-review.yml)): a second AI review next to
+  Copilot's, for security only, by Claude on the changed code **with its comments removed**, so text written in a pull
+  request cannot steer it ([`scripts/security-review.ts`](scripts/security-review.ts)). Needs the `ANTHROPIC_API_KEY`
+  secret; pull requests from forks are skipped
+- Copilot's code review reads [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
+
 ### Releasing
 
 Releases go through npm's [staged publishing](https://docs.npmjs.com/staged-publishing): GitHub Actions stages the
