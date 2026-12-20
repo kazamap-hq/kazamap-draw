@@ -73,12 +73,24 @@ function StripHashComments(text: string): string {
     .join("\n");
 }
 
+/**
+ * Block comments removed until none is left: one pass is not enough, since removing one can join the text around it into
+ * a new one (`<!<!---->--`)
+ */
+function RemoveAll(text: string, pattern: RegExp): string {
+  for (;;) {
+    const next = text.replace(pattern, "");
+    if (next === text) return text;
+    text = next;
+  }
+}
+
 function Strip(path: string, text: string): string {
   const ext = extname(path);
   if (CODE.has(ext)) return StripCode(path, text);
   if (HASH_COMMENTS.has(ext)) return StripHashComments(text);
-  if (ext === ".html") return text.replace(/<!--[\s\S]*?-->/g, "");
-  if (ext === ".css") return text.replace(/\/\*[\s\S]*?\*\//g, "");
+  if (ext === ".html") return RemoveAll(text, /<!--[\s\S]*?-->/g);
+  if (ext === ".css") return RemoveAll(text, /\/\*[\s\S]*?\*\//g);
   return text; // .json has no comments
 }
 
