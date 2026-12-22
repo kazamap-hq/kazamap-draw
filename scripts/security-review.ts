@@ -28,10 +28,13 @@ import Anthropic from "@anthropic-ai/sdk";
 // repository builds with) has no JavaScript compiler API of this kind
 import ts from "typescript-compiler-api";
 
-/** Claude runs on Amazon Bedrock (its Messages API endpoint), called with a Bedrock API key: a bearer token, no signing */
+/**
+ * Claude runs on Amazon Bedrock (the Messages API of bedrock-runtime), called with a Bedrock API key: no signing. From
+ * Tokyo, Claude Opus 5.5 is only offered through an inference profile: "jp." keeps requests in Tokyo and Osaka
+ */
 const REGION = "ap-northeast-1";
-const BASE_URL = `https://bedrock-mantle.${REGION}.api.aws/anthropic`;
-const MODEL = "anthropic.claude-opus-5-5";
+const BASE_URL = `https://bedrock-runtime.${REGION}.amazonaws.com/anthropic`;
+const MODEL = "jp.anthropic.claude-opus-5-5";
 /** About 600k tokens of diff: well inside the context window, with room for the answer */
 const MAX_DIFF_CHARS = 2_000_000;
 
