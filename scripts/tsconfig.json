@@ -1,0 +1,15 @@
+{
+  // The scripts Node runs as they are (type stripping): only syntax Node can erase
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["security-review.ts"]
+}

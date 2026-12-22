@@ -1,0 +1,73 @@
+# A second AI review, for security only, by Claude, next to Copilot's: on the changed code with its comments removed
+# (scripts/security-review.ts says why and what it is given). The result is posted as one comment, updated on each push.
+#
+# Hardening:
+# - Pull requests from forks are skipped: they get no secrets, and their code is never run with the API key
+# - The reviewing script and its dependencies come from the base branch, not from the pull request, so a pull request
+#   cannot change what reads its own code or where the key goes. The pull request's files are only read with git
+# - The model gets no tools; the key and the token that writes the comment live in separate steps
+#
+# Needs the repository secret ANTHROPIC_API_KEY. Without it the job says so and passes
+name: Security review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: security-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the pull request's commits (read only, never checked out)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch --no-tags origin "$HEAD_SHA"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check that the base branch has the reviewer and the key is set
+        id: ready
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          if [ ! -f scripts/security-review.ts ]; then
+            echo "::notice::scripts/security-review.ts is not on the base branch yet: skipped"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [ "$HAS_KEY" != "true" ]; then
+            echo "::warning::The ANTHROPIC_API_KEY secret is not set: no security review"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.run == 'true'
+        run: npm ci --ignore-scripts
+      - name: Review
+        if: steps.ready.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/security-review.ts "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/review.md"
+      - name: Post or update the comment
+        if: steps.ready.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/review.md" --edit-last --create-if-none
