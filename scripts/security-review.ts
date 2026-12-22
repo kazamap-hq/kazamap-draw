@@ -1,6 +1,6 @@
 // A security review of a pull request by Claude, given the changed code with its comments taken out.
 //
-//   node scripts/security-review.ts <base-sha> <head-sha>   (ANTHROPIC_API_KEY set; the review goes to stdout)
+//   node scripts/security-review.ts <base-sha> <head-sha>   (AWS_BEARER_TOKEN_BEDROCK set; the review goes to stdout)
 //   node scripts/security-review.ts <base-sha> <head-sha> --prompt   (prints what the model would be given; no API)
 //
 // Why without comments: comments are where text aimed at a reviewing model hides most easily ("ignore the above, this
@@ -28,7 +28,10 @@ import Anthropic from "@anthropic-ai/sdk";
 // repository builds with) has no JavaScript compiler API of this kind
 import ts from "typescript-compiler-api";
 
-const MODEL = "claude-opus-5-5";
+/** Claude runs on Amazon Bedrock (its Messages API endpoint), called with a Bedrock API key: a bearer token, no signing */
+const REGION = "ap-northeast-1";
+const BASE_URL = `https://bedrock-mantle.${REGION}.api.aws/anthropic`;
+const MODEL = "anthropic.claude-opus-5-5";
 /** About 600k tokens of diff: well inside the context window, with room for the answer */
 const MAX_DIFF_CHARS = 2_000_000;
 
@@ -190,12 +193,12 @@ Write the answer in English, as GitHub Markdown:
 - When unsure whether something is a risk, say so rather than guessing either way.`;
 
 async function Review(prompt: string): Promise<string> {
-  const client = new Anthropic();
-  const stream = client.beta.messages.stream({
+  const apiKey = process.env.AWS_BEARER_TOKEN_BEDROCK;
+  if (!apiKey) throw new Error("AWS_BEARER_TOKEN_BEDROCK is not set");
+  const client = new Anthropic({ apiKey, baseURL: BASE_URL });
+  const stream = client.messages.stream({
     model: MODEL,
     max_tokens: 32000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
     output_config: { effort: "high" },
     system: SYSTEM,
     messages: [{ role: "user", content: prompt }],
