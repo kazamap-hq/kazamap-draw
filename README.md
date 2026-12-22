@@ -67,10 +67,6 @@ shows in the diff.
   on npm
 - **CodeQL** ([`codeql.yml`](.github/workflows/codeql.yml)): GitHub's static security analysis of the code and the
   workflows
-- **Security review** ([`security-review.yml`](.github/workflows/security-review.yml)): a second AI review next to
-  Copilot's, for security only, by Claude on the changed code **with its comments removed**, so text written in a pull
-  request cannot steer it ([`scripts/security-review.ts`](scripts/security-review.ts)). Needs the `ANTHROPIC_API_KEY`
-  secret; pull requests from forks are skipped
 - Copilot's code review reads [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 
 ### Releasing

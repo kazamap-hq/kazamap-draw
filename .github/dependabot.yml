@@ -26,7 +26,6 @@ updates:
       # Follows the Node version CI runs on (24), not the newest Node
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # TypeScript 6 under another name, for its compiler API (scripts/api-report.test.ts, scripts/security-review.ts):
-      # TypeScript 7 has no such API
+      # TypeScript 6 under another name, for its compiler API (scripts/api-report.test.ts): TypeScript 7 has no such API
       - dependency-name: "typescript-compiler-api"
         update-types: ["version-update:semver-major"]

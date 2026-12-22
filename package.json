@@ -39,7 +39,7 @@
   },
   "scripts": {
     "build": "tsc -b",
-    "typecheck": "tsc -p tsconfig.test.json --noEmit && tsc -p e2e --noEmit && tsc -p scripts",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit && tsc -p e2e --noEmit",
     "test": "vitest run",
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "clean": "tsc -b --clean",
@@ -66,7 +66,6 @@
     "maplibre-gl": "^5.24.0 || ^6.0.0"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "1.17.0",
     "@types/geojson": "7946.0.16",
     "@types/node": "24.19.4",
     "@vitest/browser-playwright": "5.1.2",
