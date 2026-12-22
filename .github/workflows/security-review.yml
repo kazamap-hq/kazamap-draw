@@ -1,4 +1,4 @@
-# A second AI review, for security only, by Claude, next to Copilot's: on the changed code with its comments removed
+# An AI review for security only, by Claude on Amazon Bedrock: on the changed code with its comments removed
 # (scripts/security-review.ts says why and what it is given). The result is posted as one comment, updated on each push.
 #
 # Hardening:
@@ -7,7 +7,7 @@
 #   cannot change what reads its own code or where the key goes. The pull request's files are only read with git
 # - The model gets no tools; the key and the token that writes the comment live in separate steps
 #
-# Needs the repository secret ANTHROPIC_API_KEY. Without it the job says so and passes
+# Needs the secret AWS_BEARER_TOKEN_BEDROCK (an Amazon Bedrock API key). Without it the job says so and passes
 name: Security review
 
 on:
@@ -45,13 +45,13 @@ jobs:
       - name: Check that the base branch has the reviewer and the key is set
         id: ready
         env:
-          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_KEY: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK != '' }}
         run: |
           if [ ! -f scripts/security-review.ts ]; then
             echo "::notice::scripts/security-review.ts is not on the base branch yet: skipped"
             echo "run=false" >> "$GITHUB_OUTPUT"
           elif [ "$HAS_KEY" != "true" ]; then
-            echo "::warning::The ANTHROPIC_API_KEY secret is not set: no security review"
+            echo "::warning::The AWS_BEARER_TOKEN_BEDROCK secret is not set: no security review"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
@@ -61,7 +61,7 @@ jobs:
       - name: Review
         if: steps.ready.outputs.run == 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/security-review.ts "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/review.md"
