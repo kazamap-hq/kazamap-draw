@@ -66,7 +66,10 @@ Publish() {
 
   git fetch --quiet origin "refs/tags/$tag:refs/tags/$tag" 2>/dev/null || true
   if git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then
-    echo "$tag: already tagged ($(git rev-list -n 1 "$tag" | cut -c 1-12))"
+    commit="$(git rev-list -n 1 "$tag")"
+    git fetch --quiet origin main
+    git merge-base --is-ancestor "$commit" origin/main || Fail "$tag is on $commit, which is not on main: do not approve it on npm"
+    echo "$tag: already tagged ($(echo "$commit" | cut -c 1-12), on main)"
   else
     OnMain
     head="$(git rev-parse HEAD)"

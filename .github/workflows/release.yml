@@ -1,7 +1,7 @@
 # Stages a release on npm when a version tag (vX.Y.Z, pushed by scripts/release.sh publish) is pushed: every CI check
-# runs on the tag first, then the package is built and sent to npm's staging area with trusted publishing (OIDC, no
-# token). Nothing is public until a maintainer approves it on npmjs.com with 2FA; scripts/release.sh publish, run again
-# after that, creates the GitHub release.
+# runs on the tag first, then the package is built, and a job of its own sends it to npm's staging area with trusted
+# publishing (OIDC, no token). Nothing is public until a maintainer approves it on npmjs.com with 2FA;
+# scripts/release.sh publish, run again after that, creates the GitHub release.
 #
 # npm's trusted publisher for this package names this file (release.yml) and allows staged publishing only
 name: Release
@@ -22,30 +22,59 @@ jobs:
     permissions:
       contents: read
 
-  stage:
+  build:
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      # The OIDC token npm exchanges for the right to stage this package
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # With main's history, to check that the tag is on it
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: npm
-      - name: Check that the tag is the version in package.json
+      - name: Check that the tag is on main and is the version in package.json
         run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::The tag $GITHUB_REF_NAME is not on main"
+            exit 1
+          fi
           version="v$(node -p 'require("./package.json").version')"
           if [ "$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::The tag $GITHUB_REF_NAME is not the version in package.json ($version)"
             exit 1
           fi
+      # No cache: what is published comes from the registry, checked against the lockfile
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - run: npm ci
       - run: npm run clean && npm run build
+      - run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: "*.tgz"
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job that can get npm's right to stage this package: it runs no code of the repository or its dependencies
+  stage:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # The OIDC token npm exchanges for the right to stage this package
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       # npm 11.15 or later (Node 24 has it). With trusted publishing npm adds provenance by itself
-      - run: npm stage publish
+      - run: npm stage publish ./*.tgz
