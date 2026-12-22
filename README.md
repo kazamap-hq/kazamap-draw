@@ -33,8 +33,15 @@ map.once("load", () => {
 With React, use [`@kazamap/react-maplibre-draw`](https://www.npmjs.com/package/@kazamap/react-maplibre-draw) instead:
 it re-exports all of this package and adds a hook and a default toolbar.
 
-With Vite and maplibre-gl 6, add `optimizeDeps: { exclude: ["maplibre-gl"] }` (its worker file is not copied by the
-pre-bundling).
+With Vite and maplibre-gl 6 (6.13 or later), give maplibre-gl the address of its worker once, before the first map. Vite
+does not copy that file by itself, neither for the dev server nor into a build ("Worker failed to load"):
+
+```ts
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+
+setWorkerUrl(workerUrl);
+```
 
 ## Documentation
 
